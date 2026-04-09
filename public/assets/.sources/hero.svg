@@ -1,0 +1,58 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="1200" rx="64" fill="url(#bg)"/>
+  <circle cx="1021" cy="177" r="205" fill="#E5F2E1"/>
+  <circle cx="154" cy="201" r="170" fill="#F9FCF7"/>
+  <circle cx="936" cy="986" r="150" fill="#DAEADB"/>
+  <path d="M146 903C234 839 314 804 434 782" stroke="#C2D7BF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M804 255C855 212 916 182 1004 161" stroke="#B7D0B8" stroke-width="16" stroke-linecap="round"/>
+  <rect x="199" y="266" width="365" height="470" rx="36" fill="url(#carton)" stroke="white" stroke-opacity="0.62" stroke-width="8"/>
+  <rect x="236" y="308" width="293" height="266" rx="28" fill="#F4FAF2"/>
+  <rect x="236" y="591" width="293" height="104" rx="24" fill="#EEF6EC"/>
+  <path d="M199 356L380 160L564 356" fill="#D6E8D3"/>
+  <path d="M199 356L380 160L564 356" stroke="#EDF7EA" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="292" y="366" width="182" height="25" rx="12.5" fill="#D6E7D4"/>
+  <rect x="292" y="416" width="140" height="18" rx="9" fill="#E1EEDF"/>
+  <rect x="292" y="453" width="122" height="18" rx="9" fill="#E1EEDF"/>
+  <circle cx="468" cy="642" r="30" fill="#7CA46C"/>
+  <path d="M462 630C452 621 439 613 423 608" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  <path d="M478 633C487 620 502 610 520 604" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  <rect x="613" y="380" width="333" height="298" rx="34" fill="url(#box)" stroke="white" stroke-opacity="0.62" stroke-width="8"/>
+  <path d="M613 446L779 293L946 446" fill="#DCECDC"/>
+  <path d="M613 446L779 293L946 446" stroke="#EEF7ED" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="653" y="452" width="252" height="183" rx="26" fill="#F7FBF6"/>
+  <path d="M715 526H843" stroke="#D3E5D1" stroke-width="20" stroke-linecap="round"/>
+  <path d="M715 570H821" stroke="#DDEBDC" stroke-width="16" stroke-linecap="round"/>
+  <path d="M715 606H790" stroke="#DDEBDC" stroke-width="16" stroke-linecap="round"/>
+  <rect x="692" y="783" width="286" height="177" rx="82" fill="url(#cup)" stroke="white" stroke-opacity="0.62" stroke-width="8"/>
+  <path d="M743 783C743 735 782 696 830 696H840C888 696 927 735 927 783V809H743V783Z" fill="#EDF6EC"/>
+  <path d="M773 853C782 912 804 967 835 1018C866 967 888 912 897 853H773Z" fill="#F9FCF9"/>
+  <path d="M829 752C813 736 798 726 777 718" stroke="#7CA46C" stroke-width="12" stroke-linecap="round"/>
+  <path d="M851 754C865 735 883 721 907 713" stroke="#7CA46C" stroke-width="12" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="101" y="1032" width="998" height="58" rx="29" fill="#C4D6C5"/>
+  </g>
+  <defs>
+    <filter id="shadow" x="41" y="992" width="1118" height="138" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="30" result="effect1_foregroundBlur_82_61"/>
+    </filter>
+    <linearGradient id="bg" x1="155" y1="97" x2="1062" y2="1099" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFEFC"/>
+      <stop offset="0.55" stop-color="#EEF6ED"/>
+      <stop offset="1" stop-color="#F8FBF7"/>
+    </linearGradient>
+    <linearGradient id="carton" x1="214" y1="210" x2="546" y2="766" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D3E7D1"/>
+      <stop offset="1" stop-color="#F8FCF7"/>
+    </linearGradient>
+    <linearGradient id="box" x1="636" y1="314" x2="924" y2="701" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8EAD6"/>
+      <stop offset="1" stop-color="#F9FCF9"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="719" y1="690" x2="986" y2="966" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4E7D2"/>
+      <stop offset="1" stop-color="#FAFCFA"/>
+    </linearGradient>
+  </defs>
+</svg>
