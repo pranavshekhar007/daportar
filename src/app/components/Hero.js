@@ -64,7 +64,7 @@ function AnimatedStat({ label, value, suffix, duration }) {
         {displayValue.toLocaleString()}
         {suffix}
       </p>
-      <p className="mt-2 text-sm text-[#617066]">{label}</p>
+      <p className="mt-2 text-sm text-[var(--muted)]">{label}</p>
     </div>
   );
 }
@@ -110,7 +110,7 @@ export default function Hero() {
             variants={item}
             className={`inline-flex items-center gap-3 ${styles.heroBadge}`}
           >
-            <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#7ca46c]" />
+            <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
             Sustainable by design
           </motion.div>
 
@@ -118,9 +118,9 @@ export default function Hero() {
             <p className={styles.eyebrow}>Packaging for Growth Teams</p>
             <h1 className="max-w-3xl text-balance font-[var(--font-display)] text-5xl leading-[0.95] tracking-[-0.05em] text-ink sm:text-6xl lg:text-[5.3rem]">
               Custom Sustainable Packaging for{" "}
-              <span className="text-[#254a36]">Modern Brands</span>
+              <span className="text-[var(--accent-strong)]">Modern Brands</span>
             </h1>
-            <p className="max-w-2xl text-balance text-base leading-8 text-[#5f6f64] sm:text-lg">
+            <p className="max-w-2xl text-balance text-base leading-8 text-[var(--muted)] sm:text-lg">
               Create packaging systems that feel polished, eco-conscious, and
               unmistakably premium. Verdure blends structure, finish, and brand
               storytelling into packaging customers want to keep on the table.
@@ -133,13 +133,13 @@ export default function Hero() {
           >
             <Link
               href="#products"
-              className="inline-flex items-center justify-center rounded-full bg-[#254a36] px-7 py-4 text-sm font-semibold text-white shadow-[0_24px_44px_rgba(37,74,54,0.22)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#1b3928]"
+              className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white shadow-[0_24px_44px_rgba(208,61,45,0.22)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-strong)]"
             >
               Explore Products
             </Link>
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full border border-[#dce7da] bg-white/80 px-7 py-4 text-sm font-semibold text-ink shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-[#bfd6be] hover:bg-white"
+              className="inline-flex items-center justify-center rounded-full border border-[#e7d9d2] bg-white/80 px-7 py-4 text-sm font-semibold text-ink shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-[#d8bbb1] hover:bg-white"
             >
               Get Quote
             </Link>
@@ -210,7 +210,7 @@ export default function Hero() {
 
             <div className="absolute -bottom-6 left-6 right-6 grid gap-4 sm:grid-cols-2">
               <div className={styles.metricCard}>
-                <p className="text-xs uppercase tracking-[0.28em] text-[#6f7b72]">
+                <p className="text-xs uppercase tracking-[0.28em] text-[var(--muted)]">
                   Material System
                 </p>
                 <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-ink">
@@ -218,7 +218,7 @@ export default function Hero() {
                 </p>
               </div>
               <div className={styles.metricCard}>
-                <p className="text-xs uppercase tracking-[0.28em] text-[#6f7b72]">
+                <p className="text-xs uppercase tracking-[0.28em] text-[var(--muted)]">
                   Premium Finish
                 </p>
                 <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-ink">

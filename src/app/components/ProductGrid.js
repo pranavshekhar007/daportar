@@ -50,7 +50,7 @@ export default function ProductGrid() {
               Best-selling packaging essentials with elevated finishing.
             </h2>
           </div>
-          <p className="max-w-xl text-base leading-7 text-[#607067]">
+          <p className="max-w-xl text-base leading-7 text-[var(--muted)]">
             Each card is designed to feel closer to a premium product launch
             than a commodity catalog, with subtle motion, focused copy, and
             plenty of breathing room.

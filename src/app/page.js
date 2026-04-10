@@ -38,7 +38,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-4 sm:flex-row">
               <Link
                 href="#products"
-                className="rounded-full bg-white px-7 py-4 text-center text-sm font-semibold text-ink shadow-[0_20px_40px_rgba(12,25,16,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f5fbf2]"
+                className="rounded-full bg-white px-7 py-4 text-center text-sm font-semibold text-ink shadow-[0_20px_40px_rgba(33,31,30,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f8ede7]"
               >
                 Explore Products
               </Link>

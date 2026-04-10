@@ -67,7 +67,7 @@ export default function CategorySection() {
               Explore formats made for fast-moving, design-led brands.
             </h2>
           </div>
-          <p className="max-w-xl text-base leading-7 text-[#607067]">
+          <p className="max-w-xl text-base leading-7 text-[var(--muted)]">
             From beverage programs to takeaway-ready kits, each category is
             curated to help your team pick the right material story, structure,
             and customer experience in one place.
