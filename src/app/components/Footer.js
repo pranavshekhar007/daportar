@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const navigation = [
-  { label: "Home", href: "#home" },
-  { label: "Products", href: "#products" },
-  { label: "Categories", href: "#categories" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
+  { label: "Categories", href: "/#categories" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const materials = [

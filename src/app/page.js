@@ -1,20 +1,48 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { getCategories, getHotDealsFromDb } from "@/lib/catalog";
+import { getPublicApiUrl } from "@/lib/publicApi";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import styles from "./styles/home.module.css";
+
+async function fetchHotDealsFromApi() {
+  const base = getPublicApiUrl();
+  const res = await fetch(`${base}/api/products/hot?limit=12`, {
+    next: { revalidate: 120 },
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  return Array.isArray(json.data) ? json.data : null;
+}
 
 const CategorySection = dynamic(() => import("./components/CategorySection"));
 const ProductGrid = dynamic(() => import("./components/ProductGrid"));
 const Footer = dynamic(() => import("./components/Footer"));
 
-export default function HomePage() {
+export const revalidate = 300;
+
+export default async function HomePage() {
+  let categories = [];
+  let featured = [];
+  try {
+    categories = await getCategories();
+    const fromApi = await fetchHotDealsFromApi();
+    if (fromApi?.length) {
+      featured = fromApi;
+    } else {
+      featured = await getHotDealsFromDb(12);
+    }
+  } catch {
+    /* MongoDB / API unavailable — client components fall back to static JSON */
+  }
+
   return (
     <main className={styles.pageShell}>
       <Navbar />
       <Hero />
-      <CategorySection />
-      <ProductGrid />
+      <CategorySection categories={categories} />
+      <ProductGrid products={featured} />
 
       <section
         id="contact"
@@ -37,7 +65,7 @@ export default function HomePage() {
 
             <div className="flex flex-col gap-4 sm:flex-row">
               <Link
-                href="#products"
+                href="/products"
                 className="rounded-full bg-white px-7 py-4 text-center text-sm font-semibold text-ink shadow-[0_20px_40px_rgba(33,31,30,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f8ede7]"
               >
                 Explore Products

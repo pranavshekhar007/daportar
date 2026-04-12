@@ -132,13 +132,13 @@ export default function Hero() {
             className="flex flex-col gap-4 sm:flex-row"
           >
             <Link
-              href="#products"
+              href="/products"
               className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white shadow-[0_24px_44px_rgba(208,61,45,0.22)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-strong)]"
             >
               Explore Products
             </Link>
             <Link
-              href="#contact"
+              href="/#contact"
               className="inline-flex items-center justify-center rounded-full border border-[#e7d9d2] bg-white/80 px-7 py-4 text-sm font-semibold text-ink shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-[#d8bbb1] hover:bg-white"
             >
               Get Quote

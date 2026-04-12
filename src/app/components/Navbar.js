@@ -6,10 +6,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Products", href: "#products" },
-  { label: "Categories", href: "#categories" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Products", href: "/products" },
+  { label: "Categories", href: "/#categories" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -49,7 +49,7 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between gap-4">
-          <Link href="#home" className="group flex items-center gap-3.5">
+          <Link href="/" className="group flex items-center gap-3.5">
             <span
               className={`relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[18px] border transition duration-300 ${
                 scrolled
@@ -91,7 +91,7 @@ export default function Navbar() {
 
           <div className="hidden md:block">
             <Link
-              href="#contact"
+              href="/#contact"
               className="rounded-full bg-[#d03d2d] px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#b03629]"
             >
               Start a Project

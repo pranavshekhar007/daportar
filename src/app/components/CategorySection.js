@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import categories from "../data/categories";
+import fallbackCategories from "../data/categories";
 import styles from "../styles/home.module.css";
 
 const container = {
@@ -28,7 +29,24 @@ const item = {
   },
 };
 
-export default function CategorySection() {
+export default function CategorySection({ categories: categoriesProp }) {
+  const categories =
+    categoriesProp?.length > 0
+      ? categoriesProp.map((c, i) => ({
+          key: c.slug,
+          slug: c.slug,
+          name: c.name,
+          image: c.image,
+          priority: i < 2,
+        }))
+      : fallbackCategories.map((c, i) => ({
+          key: c.slug,
+          slug: c.slug,
+          name: c.name,
+          image: c.image,
+          priority: i < 2,
+        }));
+
   const scrollRef = useRef(null);
 
   const handleScroll = (direction) => {
@@ -125,35 +143,43 @@ export default function CategorySection() {
             <div ref={scrollRef} className={styles.categoryScroller}>
               {categories.map((category) => (
                 <motion.article
-                  key={category.id}
+                  key={category.key}
                   variants={item}
                   whileHover={{ y: -8, scale: 1.01 }}
                   transition={{ duration: 0.35 }}
                   className={`group ${styles.categoryCard} ${styles.categorySlide}`}
                 >
-                  <div className={styles.categoryFrame}>
-                    <Image
-                      src={category.image}
-                      alt={category.name}
-                      fill
-                      sizes="(max-width: 768px) 84vw, (max-width: 1280px) 42vw, 28rem"
-                      loading={category.id <= 2 ? "eager" : "lazy"}
-                      fetchPriority={category.id <= 2 ? "high" : "auto"}
-                      className="object-cover transition duration-700 group-hover:scale-110"
-                    />
-                    <div className={styles.categoryOverlay} />
+                  <Link
+                    href={`/products/${category.slug}?page=1`}
+                    className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf3ef] rounded-[28px]"
+                  >
+                    <div className={styles.categoryFrame}>
+                      <Image
+                        src={category.image}
+                        alt={category.name}
+                        fill
+                        sizes="(max-width: 768px) 84vw, (max-width: 1280px) 42vw, 28rem"
+                        loading={category.priority ? "eager" : "lazy"}
+                        fetchPriority={category.priority ? "high" : "auto"}
+                        className="object-cover transition duration-700 group-hover:scale-110"
+                      />
+                      <div className={styles.categoryOverlay} />
 
-                    <div className="absolute inset-x-0 bottom-0 z-10 p-6">
-                      <div className={styles.categoryCaption}>
-                        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/70">
-                          Premium eco range
-                        </p>
-                        <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white">
-                          {category.name}
-                        </h3>
+                      <div className="absolute inset-x-0 bottom-0 z-10 p-6">
+                        <div className={styles.categoryCaption}>
+                          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-white/75">
+                            Category
+                          </p>
+                          <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white">
+                            {category.name}
+                          </h3>
+                          <p className="mt-3 text-xs font-medium text-white/75">
+                            View products →
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 </motion.article>
               ))}
             </div>
