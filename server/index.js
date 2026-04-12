@@ -6,8 +6,8 @@ const cors = require("cors");
 const categoriesRouter = require("./routes/categories");
 const productsRouter = require("./routes/products");
 
-const app = express();
-const PORT = Number(process.env.API_PORT) || 4000;
+// const app = express();
+// const PORT = Number(process.env.API_PORT) || 4000;
 
 const clientOrigins = (
   process.env.CORS_ORIGINS ||
