@@ -1,20 +1,9 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { getCategories, getHotDealsFromDb } from "@/lib/catalog";
-import { getPublicApiUrl } from "@/lib/publicApi";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import styles from "./styles/home.module.css";
-
-async function fetchHotDealsFromApi() {
-  const base = getPublicApiUrl();
-  const res = await fetch(`${base}/api/products/hot?limit=12`, {
-    next: { revalidate: 120 },
-  });
-  if (!res.ok) return null;
-  const json = await res.json();
-  return Array.isArray(json.data) ? json.data : null;
-}
 
 const CategorySection = dynamic(() => import("./components/CategorySection"));
 const ProductGrid = dynamic(() => import("./components/ProductGrid"));
@@ -27,14 +16,9 @@ export default async function HomePage() {
   let featured = [];
   try {
     categories = await getCategories();
-    const fromApi = await fetchHotDealsFromApi();
-    if (fromApi?.length) {
-      featured = fromApi;
-    } else {
-      featured = await getHotDealsFromDb(12);
-    }
+    featured = await getHotDealsFromDb(12);
   } catch {
-    /* MongoDB / API unavailable — client components fall back to static JSON */
+    /* MongoDB unavailable — CategorySection / ProductGrid use static fallbacks */
   }
 
   return (

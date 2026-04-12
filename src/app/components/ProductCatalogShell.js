@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { getPublicApiUrl } from "@/lib/publicApi";
 import CategorySidebarClient from "./CategorySidebarClient";
 import CatalogPaginationBar from "./CatalogPaginationBar";
 import ProductCard from "./ProductCard";
@@ -61,7 +60,6 @@ export default function ProductCatalogShell({ slug, categoryName }) {
   }, [input, slug, router, qFromUrl]);
 
   useEffect(() => {
-    const base = getPublicApiUrl();
     let cancelled = false;
 
     async function load() {
@@ -70,9 +68,9 @@ export default function ProductCatalogShell({ slug, categoryName }) {
       try {
         const qParam = qFromUrl ? `&q=${encodeURIComponent(qFromUrl)}` : "";
         const [cRes, pRes] = await Promise.all([
-          fetch(`${base}/api/categories`, { cache: "no-store" }),
+          fetch("/api/categories", { cache: "no-store" }),
           fetch(
-            `${base}/api/products?categorySlug=${encodeURIComponent(slug)}&page=${page}&limit=12${qParam}`,
+            `/api/products?categorySlug=${encodeURIComponent(slug)}&page=${page}&limit=12${qParam}`,
             { cache: "no-store" },
           ),
         ]);
@@ -89,7 +87,7 @@ export default function ProductCatalogShell({ slug, categoryName }) {
         if (!cancelled) {
           setError(
             e.message ||
-              "Catalog API unreachable. Run `npm run dev:api` in another terminal.",
+              "Catalog could not be loaded. Confirm DATABASE_URL on the server and run db:push + db:seed.",
           );
           setPayload(null);
         }
@@ -183,19 +181,21 @@ export default function ProductCatalogShell({ slug, categoryName }) {
               <p className="font-medium">Catalog service</p>
               <p className="mt-1 text-amber-900/90">{error}</p>
               <p className="mt-2 text-xs text-amber-900/75">
-                Start the API:{" "}
+                The catalog is served from this app&apos;s{" "}
+                <code className="rounded bg-white/80 px-1.5 py-0.5">/api/*</code>{" "}
+                routes using Prisma. Set{" "}
                 <code className="rounded bg-white/80 px-1.5 py-0.5">
-                  npm run dev:api
+                  DATABASE_URL
                 </code>{" "}
-                (default{" "}
+                on the host, then{" "}
                 <code className="rounded bg-white/80 px-1.5 py-0.5">
-                  http://127.0.0.1:4000
+                  npx prisma db push
+                </code>{" "}
+                and{" "}
+                <code className="rounded bg-white/80 px-1.5 py-0.5">
+                  npm run db:seed
                 </code>
-                ) and set{" "}
-                <code className="rounded bg-white/80 px-1.5 py-0.5">
-                  NEXT_PUBLIC_API_URL
-                </code>{" "}
-                in <code className="rounded bg-white/80 px-1.5 py-0.5">.env</code>.
+                .
               </p>
             </div>
           ) : null}

@@ -1,16 +1,20 @@
 /**
- * Base URL for the Express catalog API (browser + server).
+ * Optional base URL for a **separate** Express catalog API (e.g. admin tools).
+ *
+ * The storefront uses same-origin Next.js routes (`/api/categories`, `/api/products`,
+ * `/api/products/hot`) with Prisma — **no second server is required in production**.
+ *
+ * Set `NEXT_PUBLIC_API_URL` only if you intentionally host the Express app elsewhere.
  */
 export function getPublicApiUrl() {
+  const fromEnv =
+    (typeof process !== "undefined" &&
+      (process.env.NEXT_PUBLIC_API_URL || process.env.API_INTERNAL_URL)) ||
+    "";
+  const trimmed = String(fromEnv).replace(/\/$/, "");
+  if (trimmed) return trimmed;
   if (typeof window !== "undefined") {
-    return (
-      process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
-      "http://127.0.0.1:4000"
-    );
+    return "";
   }
-  return (
-    process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
-    process.env.API_INTERNAL_URL?.replace(/\/$/, "") ||
-    "http://127.0.0.1:4000"
-  );
+  return "";
 }

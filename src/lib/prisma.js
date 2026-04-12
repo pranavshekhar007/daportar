@@ -11,6 +11,5 @@ export const prisma =
         : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+/** Reuse one client per runtime (dev HMR + serverless warm starts). */
+globalForPrisma.prisma = prisma;
